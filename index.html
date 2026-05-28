@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Premium Glassmorphism Calculator</title>
+  <meta name="description" content="아름다운 글래스모피즘 디자인과 다양한 기능을 탑재한 프리미엄 웹 계산기입니다. 기본 연산 및 공학용 연산, 다크/라이트 모드, 계산 기록 저장 기능을 제공합니다.">
+  
+  <!-- Google Fonts: Outfit & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 배경 애니메이션용 오라(Aura) 요소들 -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+  
+  <div class="app-container">
+    <!-- 메인 계산기 카드 -->
+    <main class="calculator-card" id="calculator">
+      <!-- 상단 컨트롤 툴바 -->
+      <header class="calculator-header">
+        <div class="logo">
+          <span class="logo-accent">ANTIGRAVITY</span> CALC
+        </div>
+        <div class="controls">
+          <!-- 테마 전환 버튼 -->
+          <button id="theme-toggle" class="control-btn" aria-label="테마 전환" title="테마 전환">
+            <i data-lucide="sun" class="sun-icon"></i>
+            <i data-lucide="moon" class="moon-icon"></i>
+          </button>
+          <!-- 공학용 모드 토글 -->
+          <button id="mode-toggle" class="control-btn" aria-label="공학용 모드 토글" title="공학용 모드">
+            <i data-lucide="binary"></i>
+          </button>
+          <!-- 계산 기록 토글 (모바일용) -->
+          <button id="history-toggle" class="control-btn history-toggle-btn" aria-label="계산 기록 토글" title="계산 기록">
+            <i data-lucide="history"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- 계산기 디스플레이 영역 -->
+      <section class="display-container" aria-live="polite">
+        <!-- 이전 입력 수식 (작은 글씨) -->
+        <div class="expression-display" id="expression-display"></div>
+        <!-- 현재 입력값/결과값 (큰 글씨) -->
+        <div class="value-display" id="value-display">0</div>
+      </section>
+
+      <!-- 계산기 버튼 패널 -->
+      <section class="keypad-container">
+        <!-- 공학용(Scientific) 연산 키 영역 -->
+        <div class="scientific-keys" id="scientific-keys">
+          <button class="key btn-sci" data-action="sin" id="btn-sin">sin</button>
+          <button class="key btn-sci" data-action="cos" id="btn-cos">cos</button>
+          <button class="key btn-sci" data-action="tan" id="btn-tan">tan</button>
+          <button class="key btn-sci" data-action="power" id="btn-power">x<sup>y</sup></button>
+          
+          <button class="key btn-sci" data-action="log" id="btn-log">log</button>
+          <button class="key btn-sci" data-action="ln" id="btn-ln">ln</button>
+          <button class="key btn-sci" data-action="sqrt" id="btn-sqrt">√</button>
+          <button class="key btn-sci" data-action="pi" id="btn-pi">π</button>
+          
+          <button class="key btn-sci" data-action="e" id="btn-e">e</button>
+          <button class="key btn-sci" data-action="factorial" id="btn-fact">x!</button>
+          <button class="key btn-sci" data-action="open-paren" id="btn-open-paren">(</button>
+          <button class="key btn-sci" data-action="close-paren" id="btn-close-paren">)</button>
+        </div>
+
+        <!-- 기본(Standard) 연산 키 영역 -->
+        <div class="standard-keys">
+          <!-- 1행 -->
+          <button class="key btn-func" data-action="clear" id="btn-clear">AC</button>
+          <button class="key btn-func" data-action="backspace" id="btn-backspace"><i data-lucide="delete"></i></button>
+          <button class="key btn-func" data-action="percent" id="btn-percent">%</button>
+          <button class="key btn-op" data-action="divide" id="btn-divide">÷</button>
+          
+          <!-- 2행 -->
+          <button class="key btn-num" data-val="7" id="btn-7">7</button>
+          <button class="key btn-num" data-val="8" id="btn-8">8</button>
+          <button class="key btn-num" data-val="9" id="btn-9">9</button>
+          <button class="key btn-op" data-action="multiply" id="btn-multiply">×</button>
+          
+          <!-- 3행 -->
+          <button class="key btn-num" data-val="4" id="btn-4">4</button>
+          <button class="key btn-num" data-val="5" id="btn-5">5</button>
+          <button class="key btn-num" data-val="6" id="btn-6">6</button>
+          <button class="key btn-op" data-action="subtract" id="btn-subtract">−</button>
+          
+          <!-- 4행 -->
+          <button class="key btn-num" data-val="1" id="btn-1">1</button>
+          <button class="key btn-num" data-val="2" id="btn-2">2</button>
+          <button class="key btn-num" data-val="3" id="btn-3">3</button>
+          <button class="key btn-op" data-action="add" id="btn-add">+</button>
+          
+          <!-- 5행 -->
+          <button class="key btn-func" data-action="negate" id="btn-negate">±</button>
+          <button class="key btn-num" data-val="0" id="btn-0">0</button>
+          <button class="key btn-num" data-val="." id="btn-decimal">.</button>
+          <button class="key btn-equals" data-action="calculate" id="btn-equals">=</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- 우측 계산 기록 패널 (글래스모피즘 디자인) -->
+    <aside class="history-panel" id="history-panel">
+      <div class="history-header">
+        <h2><i data-lucide="clock"></i> 계산 기록</h2>
+        <button id="clear-history" class="clear-history-btn" aria-label="기록 지우기" title="기록 지우기">
+          <i data-lucide="trash-2"></i>
+        </button>
+      </div>
+      <div class="history-list-container">
+        <ul class="history-list" id="history-list">
+          <li class="empty-history-msg">기록이 없습니다.</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Custom JavaScript -->
+  <script src="app.js"></script>
+  <script>
+    // Lucide Icons 초기화
+    lucide.createIcons();
+  </script>
+</body>
+</html>

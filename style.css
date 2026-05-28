@@ -1,0 +1,673 @@
+/* ==========================================================================
+   CSS RESET & VARIABLES
+   ========================================================================== */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:root[data-theme="dark"] {
+  --bg-color: #0b0816;
+  --card-bg: rgba(22, 20, 38, 0.45);
+  --card-border: rgba(255, 255, 255, 0.07);
+  --text-primary: #f3f4f6;
+  --text-secondary: #9ca3af;
+  --text-muted: #6b7280;
+  
+  --accent-color: #a855f7;
+  --accent-glow: rgba(168, 85, 247, 0.4);
+  
+  --key-bg-num: rgba(255, 255, 255, 0.04);
+  --key-bg-func: rgba(255, 255, 255, 0.09);
+  --key-bg-op: rgba(168, 85, 247, 0.15);
+  --key-bg-sci: rgba(255, 255, 255, 0.03);
+  
+  --key-hover-num: rgba(255, 255, 255, 0.09);
+  --key-hover-func: rgba(255, 255, 255, 0.16);
+  --key-hover-op: rgba(168, 85, 247, 0.3);
+  --key-hover-sci: rgba(255, 255, 255, 0.08);
+  
+  --key-text-num: #f3f4f6;
+  --key-text-func: #d1d5db;
+  --key-text-op: #c084fc;
+  --key-text-sci: #a5b4fc;
+  
+  --key-equals: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+  --key-equals-hover: linear-gradient(135deg, #bd6efd 0%, #f462b4 100%);
+  --key-equals-shadow: rgba(168, 85, 247, 0.4);
+  
+  --display-bg: rgba(0, 0, 0, 0.25);
+  --shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+  --glass-blur: 24px;
+  
+  --glow-1: rgba(139, 92, 246, 0.25);
+  --glow-2: rgba(236, 72, 153, 0.25);
+  
+  --scrollbar-track: rgba(255, 255, 255, 0.02);
+  --scrollbar-thumb: rgba(255, 255, 255, 0.1);
+  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.2);
+}
+
+:root[data-theme="light"] {
+  --bg-color: #f0f2f5;
+  --card-bg: rgba(255, 255, 255, 0.55);
+  --card-border: rgba(255, 255, 255, 0.5);
+  --text-primary: #1f2937;
+  --text-secondary: #4b5563;
+  --text-muted: #9ca3af;
+  
+  --accent-color: #7c3aed;
+  --accent-glow: rgba(124, 58, 237, 0.2);
+  
+  --key-bg-num: rgba(255, 255, 255, 0.7);
+  --key-bg-func: rgba(0, 0, 0, 0.05);
+  --key-bg-op: rgba(124, 58, 237, 0.1);
+  --key-bg-sci: rgba(255, 255, 255, 0.4);
+  
+  --key-hover-num: rgba(255, 255, 255, 0.9);
+  --key-hover-func: rgba(0, 0, 0, 0.1);
+  --key-hover-op: rgba(124, 58, 237, 0.2);
+  --key-hover-sci: rgba(255, 255, 255, 0.65);
+  
+  --key-text-num: #1f2937;
+  --key-text-func: #4b5563;
+  --key-text-op: #7c3aed;
+  --key-text-sci: #4f46e5;
+  
+  --key-equals: linear-gradient(135deg, #7c3aed 0%, #db2777 100%);
+  --key-equals-hover: linear-gradient(135deg, #8d50f1 0%, #e2428b 100%);
+  --key-equals-shadow: rgba(124, 58, 237, 0.3);
+  
+  --display-bg: rgba(255, 255, 255, 0.4);
+  --shadow: 0 20px 50px rgba(31, 38, 135, 0.08);
+  --glass-blur: 24px;
+  
+  --glow-1: rgba(196, 181, 253, 0.5);
+  --glow-2: rgba(252, 165, 185, 0.5);
+  
+  --scrollbar-track: rgba(0, 0, 0, 0.02);
+  --scrollbar-thumb: rgba(0, 0, 0, 0.1);
+  --scrollbar-thumb-hover: rgba(0, 0, 0, 0.2);
+}
+
+/* ==========================================================================
+   BODY & BACKGROUND ORB GLOWS
+   ========================================================================== */
+body {
+  min-height: 100vh;
+  background-color: var(--bg-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+  transition: background-color 0.4s ease;
+  padding: 20px;
+}
+
+/* 움직이는 네온 구체 오라 효과 */
+.bg-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  z-index: 0;
+  pointer-events: none;
+  animation: orb-float 20s infinite alternate ease-in-out;
+}
+
+.bg-glow-1 {
+  width: 45vw;
+  height: 45vw;
+  background: var(--glow-1);
+  top: -10%;
+  left: -10%;
+  animation-duration: 25s;
+}
+
+.bg-glow-2 {
+  width: 50vw;
+  height: 50vw;
+  background: var(--glow-2);
+  bottom: -15%;
+  right: -10%;
+  animation-duration: 20s;
+  animation-delay: -5s;
+}
+
+@keyframes orb-float {
+  0% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+  50% {
+    transform: translate(5%, 10%) scale(1.1) rotate(180deg);
+  }
+  100% {
+    transform: translate(-5%, -5%) scale(0.9) rotate(360deg);
+  }
+}
+
+/* ==========================================================================
+   APP CONTAINER & GLASSMOPRHISM LAYOUT
+   ========================================================================== */
+.app-container {
+  display: flex;
+  gap: 24px;
+  max-width: 1000px;
+  width: 100%;
+  justify-content: center;
+  align-items: stretch;
+  position: relative;
+  z-index: 10;
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* 유리모피즘 카드 공통 */
+.calculator-card, .history-panel {
+  background: var(--card-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--card-border);
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  overflow: hidden;
+}
+
+/* 계산기 카드 크기 조절 */
+.calculator-card {
+  flex: 1;
+  max-width: 400px;
+  min-width: 320px;
+  display: flex;
+  flex-direction: column;
+  height: 640px;
+}
+
+/* 공학용 모드 시 가로 크기 확장 */
+.app-container.scientific-mode .calculator-card {
+  max-width: 660px;
+}
+
+/* ==========================================================================
+   HEADER CONTROLS
+   ========================================================================== */
+.calculator-header {
+  padding: 20px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--card-border);
+}
+
+.logo {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--text-primary);
+}
+
+.logo-accent {
+  background: var(--key-equals);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.controls {
+  display: flex;
+  gap: 8px;
+}
+
+.control-btn {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--card-border);
+  color: var(--text-secondary);
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.control-btn:hover {
+  background: var(--key-hover-func);
+  color: var(--text-primary);
+  transform: translateY(-2px);
+}
+
+.control-btn:active {
+  transform: translateY(0);
+}
+
+.control-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* 테마 아이콘 상태 */
+[data-theme="dark"] .sun-icon,
+[data-theme="light"] .moon-icon {
+  display: block;
+}
+
+[data-theme="dark"] .moon-icon,
+[data-theme="light"] .sun-icon {
+  display: none;
+}
+
+/* 공학용 모드 활성화 시 버튼 강조 */
+.app-container.scientific-mode #mode-toggle {
+  background: var(--accent-color);
+  color: #ffffff;
+  box-shadow: 0 0 10px var(--accent-glow);
+  border-color: transparent;
+}
+
+/* ==========================================================================
+   DISPLAY AREA
+   ========================================================================== */
+.display-container {
+  padding: 30px 24px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  text-align: right;
+  min-height: 140px;
+  background: var(--display-bg);
+  border-bottom: 1px solid var(--card-border);
+}
+
+.expression-display {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  min-height: 1.6rem;
+  word-break: break-all;
+  margin-bottom: 6px;
+  opacity: 0.85;
+  letter-spacing: 0.02em;
+}
+
+.value-display {
+  font-size: 2.6rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  width: 100%;
+  word-wrap: break-word;
+  word-break: break-all;
+  overflow-y: auto;
+  max-height: 80px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+/* 스크롤바 커스텀 */
+.value-display::-webkit-scrollbar {
+  width: 4px;
+}
+.value-display::-webkit-scrollbar-track {
+  background: transparent;
+}
+.value-display::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 4px;
+}
+
+/* ==========================================================================
+   KEYPAD & BUTTONS
+   ========================================================================== */
+.keypad-container {
+  padding: 20px 24px;
+  flex: 1;
+  display: flex;
+  gap: 16px;
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.scientific-keys {
+  display: none; /* 기본 모드에서는 비노출 */
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  flex: 1.2;
+  animation: slide-in 0.3s forwards ease;
+}
+
+.standard-keys {
+  grid-template-columns: repeat(4, 1fr);
+  display: grid;
+  gap: 12px;
+  flex: 2;
+}
+
+/* 공학용 모드가 활성화될 때 그리드 및 정렬 조절 */
+.app-container.scientific-mode .scientific-keys {
+  display: grid;
+}
+
+.app-container.scientific-mode .keypad-container {
+  flex-direction: row;
+}
+
+/* 키(버튼) 스타일 */
+.key {
+  border: 1px solid var(--card-border);
+  border-radius: 18px;
+  font-size: 1.2rem;
+  font-weight: 500;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  outline: none;
+  min-height: 54px;
+}
+
+/* 미세 햅틱/눌림 애니메이션 */
+.key:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.key:active {
+  transform: translateY(1px) scale(0.97);
+  box-shadow: none;
+}
+
+/* 숫자 버튼 */
+.btn-num {
+  background: var(--key-bg-num);
+  color: var(--key-text-num);
+}
+.btn-num:hover {
+  background: var(--key-hover-num);
+}
+
+/* AC, Backspace, % 등 기능 버튼 */
+.btn-func {
+  background: var(--key-bg-func);
+  color: var(--key-text-func);
+}
+.btn-func:hover {
+  background: var(--key-hover-func);
+}
+
+/* 사칙연산 버튼 */
+.btn-op {
+  background: var(--key-bg-op);
+  color: var(--key-text-op);
+  font-weight: 600;
+  font-size: 1.35rem;
+}
+.btn-op:hover {
+  background: var(--key-hover-op);
+}
+
+/* 공학용 버튼 */
+.btn-sci {
+  background: var(--key-bg-sci);
+  color: var(--key-text-sci);
+  font-size: 0.95rem;
+  font-weight: 400;
+}
+.btn-sci:hover {
+  background: var(--key-hover-sci);
+}
+
+/* = 등호 버튼 (Neon Gradient) */
+.btn-equals {
+  background: var(--key-equals);
+  color: #ffffff;
+  font-size: 1.5rem;
+  border: none;
+  box-shadow: 0 8px 16px var(--key-equals-shadow);
+}
+
+.btn-equals:hover {
+  background: var(--key-equals-hover);
+  box-shadow: 0 8px 24px var(--key-equals-shadow);
+}
+
+/* ==========================================================================
+   HISTORY SIDE PANEL
+   ========================================================================== */
+.history-panel {
+  width: 280px;
+  display: flex;
+  flex-direction: column;
+  height: 640px;
+}
+
+.history-header {
+  padding: 20px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--card-border);
+}
+
+.history-header h2 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.history-header h2 svg {
+  width: 18px;
+  height: 18px;
+  color: var(--accent-color);
+}
+
+.clear-history-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 6px;
+  transition: all 0.2s;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.clear-history-btn:hover {
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.1);
+  transform: scale(1.1);
+}
+
+.history-list-container {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 20px;
+}
+
+/* 커스텀 스크롤바 */
+.history-list-container::-webkit-scrollbar {
+  width: 5px;
+}
+.history-list-container::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+.history-list-container::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 4px;
+}
+.history-list-container::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+.history-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.history-item {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.01);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+}
+
+.history-item:hover {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: var(--card-border);
+  transform: translateY(-2px);
+}
+
+/* 라이트 모드에서의 히스토리 호버 조정 */
+:root[data-theme="light"] .history-item:hover {
+  background: rgba(0, 0, 0, 0.02);
+}
+
+.history-item-exp {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  word-break: break-all;
+  margin-bottom: 2px;
+}
+
+.history-item-val {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--accent-color);
+  word-break: break-all;
+}
+
+.empty-history-msg {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  padding-top: 40px;
+}
+
+/* ==========================================================================
+   ANIMATIONS & RESPONSIVE DESIGN (MEDIA QUERIES)
+   ========================================================================== */
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(-15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* 모바일 전용 토글 버튼은 디폴트로 숨김 */
+.history-toggle-btn {
+  display: none;
+}
+
+/* 768px 이하 (태블릿 및 모바일 가로) */
+@media (max-width: 768px) {
+  .app-container {
+    flex-direction: column;
+    align-items: center;
+    max-width: 420px;
+    gap: 16px;
+  }
+  
+  .calculator-card {
+    width: 100%;
+    max-width: 100%;
+    height: 600px;
+  }
+
+  .app-container.scientific-mode .calculator-card {
+    height: 700px; /* 공학용은 버튼이 더 많으므로 높이 확장 */
+  }
+
+  /* 모바일에서 과학모드는 수평 구조 대신 수직 구조나 컴팩트한 격자로 표현 */
+  .app-container.scientific-mode .keypad-container {
+    flex-direction: column;
+  }
+  
+  .scientific-keys {
+    flex: 1;
+    grid-template-columns: repeat(4, 1fr); /* 모바일에서는 4열로 보기 좋게 배치 */
+    gap: 8px;
+  }
+
+  .standard-keys {
+    flex: 1.8;
+    gap: 8px;
+  }
+
+  .key {
+    min-height: 48px;
+    border-radius: 14px;
+    font-size: 1.1rem;
+  }
+
+  .btn-sci {
+    font-size: 0.9rem;
+  }
+
+  /* 히스토리 모바일 토글 버튼 노출 */
+  .history-toggle-btn {
+    display: flex;
+  }
+
+  /* 모바일에서 히스토리 패널은 디폴트로 숨김 또는 슬라이드 업 레이어로 구성 */
+  .history-panel {
+    position: fixed;
+    bottom: -640px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 400px;
+    height: 400px;
+    z-index: 100;
+    transition: bottom 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+
+  /* 히스토리가 열린 상태 */
+  .history-panel.open {
+    bottom: 24px;
+  }
+}
+
+/* 400px 이하 극소형 모바일 */
+@media (max-width: 400px) {
+  body {
+    padding: 10px;
+  }
+  .calculator-card {
+    height: 560px;
+  }
+  .app-container.scientific-mode .calculator-card {
+    height: 660px;
+  }
+  .display-container {
+    padding: 20px 16px 12px;
+    min-height: 110px;
+  }
+  .value-display {
+    font-size: 2.2rem;
+  }
+  .keypad-container {
+    padding: 12px 16px;
+    gap: 8px;
+  }
+}
